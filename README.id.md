@@ -39,13 +39,29 @@ Setelah itu cukup tekan **Aktifkan**. Persiapan ini butuh Android 11 ke atas. Di
 
 ## Yang perlu diketahui
 
-- Di beberapa negara, termasuk Indonesia, Android mungkin menampilkan **Can't verify app developer** saat memasang atau memperbarui, karena StikRemap belum terdaftar di verifikasi developer Google.
+- Android mungkin menampilkan **Can't verify app developer** saat memasang atau memperbarui. Lihat [artinya](#cant-verify-app-developer).
 - Baru diuji di satu HP (Infinix GT 20 Pro, Android 16) dengan GameSir T4 Pro lewat Bluetooth. Laporan dari perangkat lain sangat membantu.
 - Menekan Aktifkan setelah HP dinyalakan ulang belum diuji. Kalau gagal, nyalakan Wireless debugging lalu coba lagi.
 - Stik PlayStation mungkin tercantum dua kali, dengan stik aslinya diam.
 - Kalau USB debugging mati, pemindahan mungkin berhenti saat Wi-Fi terputus.
 - Sebagian game online mungkin melarang tombol yang dipindahkan. Periksa aturan game Anda.
 - Aplikasi memakai jaringan hanya untuk menghubungi Wireless debugging di HP itu sendiri dan mengecek update di GitHub.
+
+## "Can't verify app developer"
+
+Google sekarang memeriksa apakah sebuah aplikasi berasal dari developer yang sudah mendaftarkan identitasnya. StikRemap **belum terdaftar**, jadi Android mungkin menampilkan pesan ini. Isinya soal pendaftaran developer, bukan hasil pemindaian virus.
+
+Menurut Google, aturan ini mulai berlaku 30 September 2026 untuk beberapa toko aplikasi di Brasil, Indonesia, Singapura, dan Thailand, dan [belum berlaku untuk aplikasi yang diunduh langsung](https://developer.android.com/developer-verification/guides/faq). Meski begitu, kami pernah melihat pesannya di satu HP di Indonesia, dan update-nya berhasil pada percobaan berikutnya.
+
+**Pertama, pastikan filenya asli.** Unduh hanya dari repo ini. Setiap [rilis](https://github.com/sandymind/stikremap-android/releases) mencantumkan SHA-256 APK-nya. Update dari dalam aplikasi memeriksanya otomatis.
+
+Kalau Android memblokir pemasangan, pilihannya:
+
+1. **Tidak memasangnya.** Kalau Anda ragu dengan peringatannya, tidak apa-apa berhenti di sini.
+2. **Mengizinkannya di pengaturan Android.** Buka **Setelan > Sistem > Opsi pengembang**, nyalakan **Allow apps from unverified developers** (izinkan aplikasi dari developer yang belum terverifikasi), lalu ikuti petunjuknya. Ada masa tunggu 24 jam sekali saja, setelah itu Anda memilih 7 hari atau seterusnya. Android tetap memberi peringatan setiap kali, dan Anda menyetujuinya lewat **Install anyway**. Pengaturan ini berlaku untuk semua aplikasi, bukan hanya StikRemap, jadi baca dulu [panduan Google](https://support.google.com/android/answer/17588095). Kalau nanti dimatikan, update bisa gagal.
+3. **Memasang dari komputer lewat ADB**, yang dikecualikan Google dari pemeriksaan ini: `adb install -r StikRemap.apk`
+
+Jangan pernah mengubah pengaturan ini karena disuruh seseorang lewat telepon atau chat.
 
 Cara membangun sendiri ada di [README berbahasa Inggris](README.md#building-it-yourself).
 

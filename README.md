@@ -39,13 +39,29 @@ After that, just press **Start**. This setup needs Android 11 or newer. On Andro
 
 ## Good to know
 
-- In some countries, including Indonesia, Android may show **Can't verify app developer** when you install or update, because StikRemap is not yet registered with Google's developer verification.
+- Android may show **Can't verify app developer** when you install or update. See [what it means](#cant-verify-app-developer).
 - Tested so far on one phone (Infinix GT 20 Pro, Android 16) with a GameSir T4 Pro over Bluetooth. Reports from other devices are welcome.
 - Pressing Start again after a phone restart has not been tested yet. If it fails, turn on Wireless debugging and try again.
 - PlayStation controllers may be listed twice, with the original one staying silent.
 - If USB debugging is off, remapping may stop when Wi-Fi drops.
 - Some online games may not allow remapped controllers. Check the rules of your game.
 - The app uses the network only to reach Wireless debugging on the phone itself and to check GitHub for updates.
+
+## "Can't verify app developer"
+
+Google now checks whether an app comes from a developer who has registered their identity. StikRemap is **not registered yet**, so Android may show this message. It is about the developer's registration, not a virus scan result.
+
+Google says the rule started on September 30, 2026 for some app stores in Brazil, Indonesia, Singapore, and Thailand, and [doesn't yet apply to apps downloaded directly](https://developer.android.com/developer-verification/guides/faq). We have still seen the message on one phone in Indonesia, and the update went through on a later try.
+
+**First, make sure you have the real file.** Download only from this repository. Each [release](https://github.com/sandymind/stikremap-android/releases) lists the SHA-256 of the APK. Updates inside the app check it for you.
+
+If Android blocks the installation, your options are:
+
+1. **Don't install it.** If you are not comfortable with the warning, that is a fine choice.
+2. **Allow it in Android's settings.** Open **Settings > System > Developer options**, turn on **Allow apps from unverified developers**, and follow the instructions. There is a one-time 24-hour wait, then you choose 7 days or indefinitely. Android still warns you each time, and you confirm with **Install anyway**. This setting covers every app, not only StikRemap, so read [Google's guide](https://support.google.com/android/answer/17588095) first. If you turn it off later, updates may fail.
+3. **Install from a computer with ADB**, which Google exempts from this check: `adb install -r StikRemap.apk`
+
+Never change these settings because someone on a call or in a chat tells you to.
 
 ## Building it yourself
 

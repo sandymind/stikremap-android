@@ -21,6 +21,7 @@ Android 10+ (64-bit) · English and Indonesian
 
 - **Fix buttons.** For example, if LB is dead, a back button that sends L3 can become LB. Button combinations work too. It keeps working in the background while you play.
 - **Test the result.** Every button, both sticks, circularity, vibration, and a stick drift check with advice.
+- **Updates itself.** When a new version is out, press **Update now** and confirm.
 
 On most controllers, games still see a single controller.
 
@@ -38,12 +39,13 @@ After that, just press **Start**. This setup needs Android 11 or newer. On Andro
 
 ## Good to know
 
+- In some countries, including Indonesia, Android may show **Can't verify app developer** when you install or update, because StikRemap is not yet registered with Google's developer verification.
 - Tested so far on one phone (Infinix GT 20 Pro, Android 16) with a GameSir T4 Pro over Bluetooth. Reports from other devices are welcome.
 - Pressing Start again after a phone restart has not been tested yet. If it fails, turn on Wireless debugging and try again.
 - PlayStation controllers may be listed twice, with the original one staying silent.
 - If USB debugging is off, remapping may stop when Wi-Fi drops.
 - Some online games may not allow remapped controllers. Check the rules of your game.
-- The app uses the network only to reach Wireless debugging on the phone itself.
+- The app uses the network only to reach Wireless debugging on the phone itself and to check GitHub for updates.
 
 ## Building it yourself
 

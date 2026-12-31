@@ -21,6 +21,7 @@ Android 10+ (64-bit) · English dan Indonesia
 
 - **Perbaiki tombol.** Misalnya LB mati, lalu tombol belakang yang mengirim L3 dijadikan LB. Kombinasi tombol juga bisa. Tetap jalan di latar belakang saat Anda bermain.
 - **Uji hasil akhir.** Semua tombol, kedua analog, kebundaran, getaran, dan cek drift lengkap dengan saran.
+- **Memperbarui diri.** Saat ada versi baru, tekan **Update sekarang** lalu setujui.
 
 Pada kebanyakan stik, game tetap melihat satu stik saja.
 
@@ -38,12 +39,13 @@ Setelah itu cukup tekan **Aktifkan**. Persiapan ini butuh Android 11 ke atas. Di
 
 ## Yang perlu diketahui
 
+- Di beberapa negara, termasuk Indonesia, Android mungkin menampilkan **Can't verify app developer** saat memasang atau memperbarui, karena StikRemap belum terdaftar di verifikasi developer Google.
 - Baru diuji di satu HP (Infinix GT 20 Pro, Android 16) dengan GameSir T4 Pro lewat Bluetooth. Laporan dari perangkat lain sangat membantu.
 - Menekan Aktifkan setelah HP dinyalakan ulang belum diuji. Kalau gagal, nyalakan Wireless debugging lalu coba lagi.
 - Stik PlayStation mungkin tercantum dua kali, dengan stik aslinya diam.
 - Kalau USB debugging mati, pemindahan mungkin berhenti saat Wi-Fi terputus.
 - Sebagian game online mungkin melarang tombol yang dipindahkan. Periksa aturan game Anda.
-- Aplikasi memakai jaringan hanya untuk menghubungi Wireless debugging di HP itu sendiri.
+- Aplikasi memakai jaringan hanya untuk menghubungi Wireless debugging di HP itu sendiri dan mengecek update di GitHub.
 
 Cara membangun sendiri ada di [README berbahasa Inggris](README.md#building-it-yourself).
 

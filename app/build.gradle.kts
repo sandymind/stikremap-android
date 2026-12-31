@@ -17,8 +17,13 @@ android {
         applicationId = "id.my.sandymind.stikremap"
         minSdk = 29
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = (findProperty("versi") as String?) ?: "0.2.0"
+        // Hanya untuk pengujian: -PrilisApi=http://127.0.0.1:... memakai server rilis tiruan.
+        val api = findProperty("rilisApi") as String?
+        buildConfigField("String", "RILIS_API", "\"${api ?: "https://api.github.com/repos/sandymind/stikremap-android/releases/latest"}\"")
+        buildConfigField("String", "RILIS_ASAL", "\"${api?.substringBeforeLast('/')?.plus("/") ?: "https://github.com/sandymind/stikremap-android/"}\"")
+        manifestPlaceholders["cleartext"] = (api != null).toString()
         ndk { abiFilters += "arm64-v8a" }
     }
     if (!tanda.isEmpty) {
@@ -65,4 +70,5 @@ dependencies {
     implementation("com.github.MuntashirAkon:libadb-android:3.1.1")
     implementation("org.conscrypt:conscrypt-android:2.5.3")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20250517")
 }

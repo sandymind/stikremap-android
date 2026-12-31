@@ -51,8 +51,11 @@ class MainActivity : ComponentActivity(), InputManager.InputDeviceListener {
 @Composable
 fun Layar() {
     var tab by rememberSaveable { mutableIntStateOf(0) }
-    var tentang by rememberSaveable { mutableStateOf(false) }
+    // Pop up muncul setiap aplikasi dibuka, seperti versi Windows.
+    var tentang by rememberSaveable { mutableStateOf(true) }
     val c = androidx.compose.ui.platform.LocalContext.current
+    var kabar by remember { mutableStateOf(Pembaruan.baruDiperbarui(c)) }
+    LaunchedEffect(Unit) { while (true) { Pembaruan.cek(); kotlinx.coroutines.delay(600_000) } }
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth().padding(16.dp, 10.dp, 8.dp, 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Image(painterResource(R.drawable.ikon), null, Modifier.size(32.dp))
@@ -62,12 +65,14 @@ fun Layar() {
                 Text(t, Modifier.clip(RoundedCornerShape(8.dp)).background(if (pilih) Biru else Color.Transparent).clickable(role = Role.RadioButton) { aturBahasa(c, id) }.padding(12.dp, 8.dp),
                     color = if (pilih) Color.White else MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold, fontSize = 14.sp)
             }
-            TextButton({ tentang = true }) { Text(tl("About", "Tentang")) }
+            if (Pembaruan.keadaan is Update.Ada || Pembaruan.keadaan is Update.Memasang) Button({ tentang = true }, contentPadding = PaddingValues(12.dp, 0.dp), colors = ButtonDefaults.buttonColors(Hijau, Color.White)) { Text("Update") }
+            else TextButton({ tentang = true }) { Text(tl("About", "Tentang")) }
         }
         PrimaryTabRow(tab) {
             for ((i, t) in listOf(tl("Fix buttons", "Perbaiki tombol"), tl("Test the result", "Uji hasil akhir")).withIndex()) Tab(tab == i, { tab = i }, text = { Text(t, fontSize = 15.sp) })
         }
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp).widthIn(max = 640.dp).align(Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            kabar?.let { v -> Kartu(Hijau) { Text(tl("StikRemap has been updated to version $v.", "StikRemap sudah diperbarui ke versi $v.")); TextButton({ kabar = null }) { Text(tl("Dismiss", "Tutup kabar")) } } }
             if (tab == 0) TabPerbaiki() else TabUji()
         }
     }
